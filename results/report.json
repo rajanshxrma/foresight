@@ -1,0 +1,92 @@
+{
+  "winning_model": "classical",
+  "winning_run_id": "647d07cfb40e46aeb469d50e687bc834",
+  "selection_criterion": "lowest mean pinball loss (average of quantiles 0.1/0.5/0.9) on the held-out test horizon",
+  "comparison": {
+    "classical": {
+      "run_id": "647d07cfb40e46aeb469d50e687bc834",
+      "metrics": {
+        "coverage_count": 34.0,
+        "pinball_q50": 0.48904894936628707,
+        "coverage_90": 0.9444444444444444,
+        "coverage_n": 36.0,
+        "pinball_q10": 0.08504393365124341,
+        "mean_pinball": 0.2585539945812157,
+        "mape": 0.2644903172637296,
+        "pinball_q90": 0.2015691007261166,
+        "mae": 0.9780978987325741,
+        "coverage_pvalue": 0.5770903322736727,
+        "rmse": 1.0669435441868809
+      },
+      "params": {
+        "order": "(1, 1, 1)",
+        "seasonal_order": "(1, 1, 1, 12)",
+        "train_end": "1998-12-01",
+        "seed": "42",
+        "model_type": "classical",
+        "train_start": "1958-03-01",
+        "test_horizon": "36"
+      }
+    },
+    "bayesian": {
+      "run_id": "f43464627a314f819dc851d76247992f",
+      "metrics": {
+        "coverage_count": 26.0,
+        "pinball_q50": 0.4973541406330726,
+        "coverage_90": 0.7222222222222222,
+        "coverage_n": 36.0,
+        "pinball_q10": 0.20302367209335037,
+        "mean_pinball": 0.2966586981109545,
+        "mape": 0.2688011548427904,
+        "pinball_q90": 0.18959828160644066,
+        "mae": 0.993520263072862,
+        "coverage_pvalue": 0.0021984109662019765,
+        "rmse": 1.0928132177515109
+      },
+      "params": {
+        "train_end": "1998-12-01",
+        "trend_degree": "2",
+        "seed": "42",
+        "draws": "1000",
+        "fourier_order": "4",
+        "model_type": "bayesian",
+        "train_start": "1958-03-01",
+        "tune": "1000",
+        "test_horizon": "36",
+        "chains": "2"
+      }
+    },
+    "deep": {
+      "run_id": "0965873b3fb641bda149978ed429601b",
+      "metrics": {
+        "coverage_count": 0.0,
+        "pinball_q50": 4.93341835869683,
+        "coverage_90": 0.0,
+        "coverage_n": 36.0,
+        "pinball_q10": 1.3702600182427296,
+        "mean_pinball": 4.24494283605505,
+        "mape": 2.7393630108187748,
+        "pinball_q90": 6.431150131225589,
+        "mae": 10.125451020134816,
+        "coverage_pvalue": 9.999999999999921e-37,
+        "rmse": 10.179785494635153
+      },
+      "params": {
+        "hidden_size": "32",
+        "train_end": "1998-12-01",
+        "seed": "42",
+        "mc_passes": "200",
+        "n_train_windows": "419",
+        "model_type": "deep",
+        "train_start": "1958-03-01",
+        "horizon": "36",
+        "window": "36",
+        "dropout": "0.2",
+        "num_layers": "2",
+        "test_horizon": "36",
+        "epochs_trained": "1007",
+        "lr": "0.001"
+      }
+    }
+  }
+}
