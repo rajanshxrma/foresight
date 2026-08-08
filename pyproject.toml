@@ -1,0 +1,38 @@
+[project]
+name = "foresight"
+version = "0.1.0"
+description = "ForeSight — three forecasting models (SARIMA, Bayesian trend+Fourier, MC-Dropout LSTM) benchmarked head to head on real Mauna Loa CO2 data, with calibrated uncertainty, real-drift monitoring, MLflow-tracked retraining, and a FastAPI serving layer"
+readme = "README.md"
+authors = [
+    { name = "Rajan Sharma", email = "rajansharma9218@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "statsmodels>=0.14.2",
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "scipy>=1.13.0",
+    "pymc>=5.16.0",
+    "arviz>=0.18.0",
+    "torch>=2.4.0",
+    "mlflow>=2.16.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "pydantic>=2.9.0",
+    "matplotlib>=3.9.0",
+    "click>=8.1.0",
+    "joblib>=1.4.0",
+]
+
+[project.scripts]
+foresight = "foresight.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.27.0",
+]
