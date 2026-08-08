@@ -11,6 +11,7 @@ implied as a missing feature.
 
 from __future__ import annotations
 
+import os
 import tempfile
 from pathlib import Path
 from typing import Callable
@@ -38,7 +39,12 @@ ARTIFACT_NAMES = {
 
 
 def init_tracking() -> None:
-    mlflow.set_tracking_uri(TRACKING_URI)
+    # FORESIGHT_TRACKING_URI lets tests (and any other caller wanting
+    # isolation) point at a throwaway tracking store instead of the real
+    # project's ./mlruns -- read fresh on every call, not cached at import
+    # time, so a test can set it right before exercising the app.
+    uri = os.environ.get("FORESIGHT_TRACKING_URI", TRACKING_URI)
+    mlflow.set_tracking_uri(uri)
     mlflow.set_experiment(EXPERIMENT_NAME)
 
 
