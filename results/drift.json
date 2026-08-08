@@ -1,0 +1,139 @@
+{
+  "note": "drift retrospectively demonstrated against held-out historical data (1972-2001), not live-traffic monitoring -- see README Limitations",
+  "reference_period": {
+    "start": "1958-03-01",
+    "end": "1972-02-01",
+    "n_months": 168
+  },
+  "reference_model": "SARIMAX(1,1,1)(1,1,1,12) fit on the reference period only, frozen",
+  "primary_statistic": "rolling two-sample KS test vs. the reference period's in-sample residuals",
+  "secondary_statistic": "CUSUM of standardized residuals",
+  "block_months": 24,
+  "n_blocks": 15,
+  "first_block_with_ks_pvalue_below_0.05": {
+    "block_start": "1972-03-01",
+    "block_end": "1974-02-01"
+  },
+  "blocks": [
+    {
+      "block_start": "1972-03-01",
+      "block_end": "1974-02-01",
+      "n_obs": 24,
+      "ks_statistic": 0.30952380952380953,
+      "ks_pvalue": 0.029564437405397503,
+      "cusum_value": -0.41412664883489236
+    },
+    {
+      "block_start": "1974-03-01",
+      "block_end": "1976-02-01",
+      "n_obs": 24,
+      "ks_statistic": 0.26785714285714285,
+      "ks_pvalue": 0.08497558567289222,
+      "cusum_value": -0.9597922065625413
+    },
+    {
+      "block_start": "1976-03-01",
+      "block_end": "1978-02-01",
+      "n_obs": 24,
+      "ks_statistic": 0.24404761904761904,
+      "ks_pvalue": 0.1446541332553329,
+      "cusum_value": -1.4005476609742094
+    },
+    {
+      "block_start": "1978-03-01",
+      "block_end": "1980-02-01",
+      "n_obs": 24,
+      "ks_statistic": 0.20833333333333334,
+      "ks_pvalue": 0.2916225919657398,
+      "cusum_value": -1.8589890051784548
+    },
+    {
+      "block_start": "1980-03-01",
+      "block_end": "1982-02-01",
+      "n_obs": 24,
+      "ks_statistic": 0.24404761904761904,
+      "ks_pvalue": 0.1446541332553329,
+      "cusum_value": -2.3058367529175805
+    },
+    {
+      "block_start": "1982-03-01",
+      "block_end": "1984-02-01",
+      "n_obs": 24,
+      "ks_statistic": 0.17857142857142858,
+      "ks_pvalue": 0.476285877299328,
+      "cusum_value": -2.7663995486397273
+    },
+    {
+      "block_start": "1984-03-01",
+      "block_end": "1986-02-01",
+      "n_obs": 24,
+      "ks_statistic": 0.20238095238095238,
+      "ks_pvalue": 0.3239885051016574,
+      "cusum_value": -3.264501026604981
+    },
+    {
+      "block_start": "1986-03-01",
+      "block_end": "1988-02-01",
+      "n_obs": 24,
+      "ks_statistic": 0.2619047619047619,
+      "ks_pvalue": 0.09753282250953947,
+      "cusum_value": -3.635778299182645
+    },
+    {
+      "block_start": "1988-03-01",
+      "block_end": "1990-02-01",
+      "n_obs": 24,
+      "ks_statistic": 0.24404761904761904,
+      "ks_pvalue": 0.1446541332553329,
+      "cusum_value": -4.0878867668372605
+    },
+    {
+      "block_start": "1990-03-01",
+      "block_end": "1992-02-01",
+      "n_obs": 24,
+      "ks_statistic": 0.10714285714285714,
+      "ks_pvalue": 0.9552139434919243,
+      "cusum_value": -4.637482476183998
+    },
+    {
+      "block_start": "1992-03-01",
+      "block_end": "1994-02-01",
+      "n_obs": 24,
+      "ks_statistic": 0.16071428571428573,
+      "ks_pvalue": 0.6096897535679872,
+      "cusum_value": -5.217718860999026
+    },
+    {
+      "block_start": "1994-03-01",
+      "block_end": "1996-02-01",
+      "n_obs": 24,
+      "ks_statistic": 0.30952380952380953,
+      "ks_pvalue": 0.029564437405397503,
+      "cusum_value": -5.60616978023515
+    },
+    {
+      "block_start": "1996-03-01",
+      "block_end": "1998-02-01",
+      "n_obs": 24,
+      "ks_statistic": 0.16071428571428573,
+      "ks_pvalue": 0.6096897535679872,
+      "cusum_value": -6.091147009400525
+    },
+    {
+      "block_start": "1998-03-01",
+      "block_end": "2000-02-01",
+      "n_obs": 24,
+      "ks_statistic": 0.31547619047619047,
+      "ks_pvalue": 0.02509267886953612,
+      "cusum_value": -6.514744761613067
+    },
+    {
+      "block_start": "2000-03-01",
+      "block_end": "2001-12-01",
+      "n_obs": 22,
+      "ks_statistic": 0.1396103896103896,
+      "ks_pvalue": 0.7890259619538664,
+      "cusum_value": -6.975363255558889
+    }
+  ]
+}
