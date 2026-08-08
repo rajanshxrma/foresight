@@ -40,18 +40,29 @@ class ClassicalForecaster:
 
     def forecast(self, horizon: int, alpha: float = 0.10) -> pd.DataFrame:
         """Return a DataFrame indexed by forecast date with columns
-        point, lower_90, upper_90 -- a closed-form Gaussian 90% interval
-        from the state-space model's own forecast variance.
+        point, lower_90, upper_90, q10, q50, q90.
+
+        lower_90/upper_90 are the closed-form Gaussian 90% interval (5th/95th
+        percentile) from the state-space model's own forecast variance --
+        used for the coverage/binomial-test calibration check. q10/q50/q90
+        are the *separate* 10th/50th/90th percentiles (an 80% interval plus
+        the median), used for pinball loss -- deliberately not reusing
+        lower_90/upper_90 for that, since those are 5th/95th percentiles,
+        not 10th/90th.
         """
         if self.results is None:
             raise RuntimeError("call fit() before forecast()")
         fc = self.results.get_forecast(steps=horizon)
-        ci = fc.conf_int(alpha=alpha)
+        ci_90 = fc.conf_int(alpha=alpha)
+        ci_80 = fc.conf_int(alpha=0.20)
         out = pd.DataFrame(
             {
                 "point": fc.predicted_mean,
-                "lower_90": ci.iloc[:, 0],
-                "upper_90": ci.iloc[:, 1],
+                "lower_90": ci_90.iloc[:, 0],
+                "upper_90": ci_90.iloc[:, 1],
+                "q10": ci_80.iloc[:, 0],
+                "q50": fc.predicted_mean,
+                "q90": ci_80.iloc[:, 1],
             }
         )
         out.index.name = "date"

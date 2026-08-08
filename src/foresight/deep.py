@@ -248,6 +248,11 @@ class LSTMForecaster:
                 "point": samples.mean(axis=0),
                 "lower_90": np.quantile(samples, 0.05, axis=0),
                 "upper_90": np.quantile(samples, 0.95, axis=0),
+                # separate 10th/50th/90th percentiles of the same MC-Dropout
+                # samples, for pinball loss -- not reused from lower_90/upper_90
+                "q10": np.quantile(samples, 0.10, axis=0),
+                "q50": np.quantile(samples, 0.50, axis=0),
+                "q90": np.quantile(samples, 0.90, axis=0),
             },
             index=future_dates,
         )

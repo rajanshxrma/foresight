@@ -171,6 +171,12 @@ class BayesianForecaster:
                 "point": samples.mean(axis=0),
                 "lower_90": np.quantile(samples, lower_q, axis=0),
                 "upper_90": np.quantile(samples, upper_q, axis=0),
+                # separate 10th/50th/90th percentiles of the same posterior
+                # predictive samples, for pinball loss -- not reused from
+                # lower_90/upper_90, which are the 5th/95th percentiles
+                "q10": np.quantile(samples, 0.10, axis=0),
+                "q50": np.quantile(samples, 0.50, axis=0),
+                "q90": np.quantile(samples, 0.90, axis=0),
             },
             index=future_dates,
         )
