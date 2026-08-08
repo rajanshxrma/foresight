@@ -11,6 +11,7 @@ from foresight.data import (
     load_co2_monthly,
     load_co2_weekly,
     split_at_cutoff,
+    train_full_and_test,
 )
 
 
@@ -57,6 +58,16 @@ def test_split_at_cutoff_truncates_and_returns_future():
     assert train.index.max() == pd.Timestamp("1970-01-01")
     assert len(future) == 12
     assert future.index.min() > train.index.max()
+
+
+def test_train_full_and_test_covers_whole_series_with_no_gap():
+    monthly = load_co2_monthly()
+    train_full, test = train_full_and_test(monthly)
+    assert len(test) == TEST_HORIZON
+    assert len(train_full) + len(test) == len(monthly)
+    assert train_full.index.max() < test.index.min()
+    # test should be exactly the last TEST_HORIZON months
+    pd.testing.assert_index_equal(test.index, monthly.index[-TEST_HORIZON:])
 
 
 def test_split_at_cutoff_near_series_end_truncates_future():

@@ -69,6 +69,27 @@ def chronological_split(
     return train, val, test
 
 
+def train_full_and_test(
+    series: pd.Series, test_horizon: int = TEST_HORIZON
+) -> tuple[pd.Series, pd.Series]:
+    """Split into (everything except the held-out test horizon, test).
+
+    This -- not the 3-way `chronological_split` -- is what all three models
+    are actually fit on for the head-to-head comparison: SARIMAX and the
+    Bayesian regression have no tunable hyperparameter selected via a held-
+    out validation set, so there's no reason to withhold `val` months from
+    them. The LSTM is the one model that does need a validation split for
+    early stopping, and it carves that out of its own training windows
+    internally (see `deep.py`'s `val_frac`) rather than needing the external
+    `val` series from `chronological_split` -- so all three models end up
+    training on the identical time range (`train_full`, i.e. train+val
+    combined) and are evaluated on the identical held-out `test` horizon.
+    """
+    n = len(series)
+    test_start = n - test_horizon
+    return series.iloc[:test_start], series.iloc[test_start:]
+
+
 def split_at_cutoff(
     series: pd.Series, cutoff: str, horizon: int = TEST_HORIZON
 ) -> tuple[pd.Series, pd.Series]:
