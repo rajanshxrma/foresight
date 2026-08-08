@@ -124,18 +124,30 @@ def log_model_run(
     return run_id, metrics
 
 
-def get_latest_run(model_type: str) -> dict | None:
+def get_latest_run(model_type: str, cli_command: str | None = "train") -> dict | None:
     """Return the most recent run's info for a given model_type, or None if
     no run has ever been logged for it.
+
+    By default this only considers runs logged by the standard `foresight
+    train` command (tags.cli_command == "train"), not `foresight retrain`
+    runs -- retrain invocations use whatever cutoff was passed on the CLI,
+    which usually means a different (often shorter) test horizon than the
+    canonical 1999-2001 held-out window. Mixing those into evaluate.py's
+    headline model comparison would silently compare models against
+    different, non-comparable test sets. Pass `cli_command=None` to consider
+    every run regardless of which command logged it.
     """
     init_tracking()
     client = MlflowClient()
     experiment = client.get_experiment_by_name(EXPERIMENT_NAME)
     if experiment is None:
         return None
+    filter_string = f"tags.model_type = '{model_type}'"
+    if cli_command is not None:
+        filter_string += f" and tags.cli_command = '{cli_command}'"
     runs = client.search_runs(
         [experiment.experiment_id],
-        filter_string=f"tags.model_type = '{model_type}'",
+        filter_string=filter_string,
         order_by=["start_time DESC"],
         max_results=1,
     )
