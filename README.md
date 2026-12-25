@@ -116,3 +116,5 @@ Run the [CI suite](.github/workflows/ci.yml) with `uv run pytest -q`.
 [Model tests](tests/test_models.py) fit smaller CO₂ slices and check serialization and
 MLflow logging. [API tests](tests/test_serve.py) use a temporary store to check
 forecast bounds and horizon clamping. [MIT license](LICENSE).
+
+If this was useful to you, a star on the repo helps other people find it.
